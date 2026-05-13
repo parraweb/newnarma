@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Accede a productos de Cannabis Medicinal de forma segura en Narma. Aceite y Crema CBD/THC con certificación ISP. Solo con receta médica. Despacho a todo Chile." />
+<title>Cannabis Medicinal · Narma</title>
+<link rel="icon" type="image/svg+xml" href="https://narma.cl/wp-content/uploads/2026/02/Narmafavico.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-KE1WLC73Y8"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-KE1WLC73Y8');
+</script>
+<style>
+  :root { --cream:#f2f5f0; --dark:#0d2b1e; --mid:#2c4a35; --muted:#6b8a75; --border:#c8d8c0; --green:#25D366; --accent:#4a9b6f; --white:#ffffff; --cannabis:#2d5a3d; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html { scroll-behavior:smooth; }
+  body { background:var(--cream); font-family:'DM Sans',sans-serif; color:var(--dark); font-size:16px; line-height:1.6; }
+
+  .ticker-wrap { background:var(--dark); overflow:hidden; padding:10px 0; }
+  .ticker { display:flex; gap:3rem; animation:ticker 28s linear infinite; white-space:nowrap; }
+  .ticker span { font-size:12px; color:rgba(255,255,255,0.6); letter-spacing:1.5px; text-transform:uppercase; }
+  .ticker span strong { color:var(--accent); }
+  @keyframes ticker { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+
+  nav { position:sticky; top:0; z-index:100; background:rgba(247,243,238,0.96); backdrop-filter:blur(12px); border-bottom:1px solid var(--border); }
+  .nav-top { display:flex; align-items:center; justify-content:space-between; padding:0 3rem; height:64px; }
+  .nav-logo img { height:40px; width:auto; }
+  .nav-links { display:flex; align-items:center; gap:1.75rem; }
+  .nav-links a { font-size:13px; color:var(--mid); text-decoration:none; transition:color 0.2s; }
+  .nav-links a:hover, .nav-links a.active { color:var(--dark); font-weight:500; }
+  .nav-actions { display:flex; gap:10px; align-items:center; }
+  .btn-primary { background:var(--dark); color:#fff; padding:9px 22px; border-radius:999px; white-space: nowrap; font-size:13px; font-weight:500; text-decoration:none; display:inline-block; }
+  .btn-primary:hover { background:var(--mid); }
+  .btn-wa { display:inline-flex; align-items:center; gap:7px; background:var(--green); color:#fff; padding:9px 16px; border-radius:999px; font-size:13px; font-weight:500; text-decoration:none; }
+
+  .hero { position:relative; min-height:85vh; display:grid; grid-template-columns:1fr 1fr; overflow:hidden; }
+  .hero-content { padding:5rem 4rem 4rem 5rem; display:flex; flex-direction:column; justify-content:center; }
+  .breadcrumb { font-size:12px; color:var(--muted); margin-bottom:1.5rem; }
+  .breadcrumb a { color:var(--muted); text-decoration:none; }
+  .hero-badge { display:inline-flex; align-items:center; gap:8px; background:var(--white); border:1px solid var(--border); padding:6px 14px; border-radius:999px; font-size:12px; color:var(--muted); letter-spacing:1px; text-transform:uppercase; margin-bottom:1.5rem; width:fit-content; }
+  .hero-badge-dot { width:6px; height:6px; border-radius:50%; background:#4ade80; }
+  .hero h1 { font-family:'DM Serif Display',serif; font-size:clamp(2.2rem,3.5vw,3.2rem); line-height:1.15; margin-bottom:1.25rem; }
+  .hero h1 em { font-style:italic; color:var(--accent); }
+  .hero-sub { font-size:16px; color:var(--mid); line-height:1.7; max-width:440px; margin-bottom:2.5rem; }
+  .hero-btns { display:flex; gap:12px; flex-wrap:wrap; margin-bottom:3rem; }
+  .btn-hero { background:var(--dark); color:#fff; padding:13px 28px; border-radius:999px; font-size:14px; font-weight:500; text-decoration:none; display:inline-block; transition:all 0.2s; }
+  .btn-hero:hover { background:var(--mid); transform:translateY(-1px); }
+  .btn-hero-outline { background:transparent; color:var(--dark); border:1.5px solid var(--dark); padding:13px 28px; border-radius:999px; font-size:14px; font-weight:500; text-decoration:none; display:inline-block; transition:all 0.2s; }
+  .btn-hero-outline:hover { background:var(--dark); color:#fff; }
+  .btn-hero-wa { display:inline-flex; align-items:center; gap:8px; background:var(--green); color:#fff; padding:13px 22px; border-radius:999px; font-size:14px; font-weight:500; text-decoration:none; }
+  .hero-stats { display:flex; gap:2.5rem; flex-wrap:wrap; }
+  .hero-stat .num { font-family:'DM Serif Display',serif; font-size:2rem; color:var(--dark); display:block; }
+  .hero-stat .label { font-size:12px; color:var(--muted); line-height:1.4; }
+  .hero-image { position:relative; overflow:hidden; }
+  .hero-image img { width:100%; height:100%; object-fit:cover; display:block; }
+  .hero-image::after { content:''; position:absolute; inset:0; background:linear-gradient(to right,var(--cream) 0%,transparent 25%); }
+
+  section { padding:5.5rem 5rem; }
+  .section-tag { font-size:11px; letter-spacing:2px; text-transform:uppercase; color:var(--accent); margin-bottom:1rem; display:block; }
+  .section-title { font-family:'DM Serif Display',serif; font-size:clamp(1.8rem,3vw,2.6rem); line-height:1.2; margin-bottom:1rem; }
+  .section-sub { font-size:16px; color:var(--mid); max-width:560px; margin-bottom:3rem; line-height:1.6; }
+
+  /* PRODUCTOS */
+  .productos { background:var(--white); }
+  .prod-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1.5rem; }
+  .prod-card { background:var(--cream); border-radius:20px; overflow:hidden; border:1px solid var(--border); transition:transform 0.2s, box-shadow 0.2s; }
+  .prod-card:hover { transform:translateY(-4px); box-shadow:0 12px 32px rgba(0,0,0,0.08); }
+  .prod-card img { width:100%; height:200px; object-fit:cover; display:block; }
+  .prod-body { padding:1.5rem; }
+  .prod-body h3 { font-family:'DM Serif Display',serif; font-size:1.2rem; margin-bottom:0.5rem; }
+  .prod-body p { font-size:13px; color:var(--mid); line-height:1.6; margin-bottom:1.25rem; }
+  .btn-dark { background:var(--dark); color:#fff; padding:9px 20px; border-radius:999px; font-size:13px; font-weight:500; text-decoration:none; display:inline-block; transition:all 0.2s; }
+  .btn-dark:hover { background:var(--mid); }
+
+  /* PARA QUE SIRVE */
+  .para-que { background:var(--cream); }
+  .para-que-inner { display:grid; grid-template-columns:1fr 1fr; gap:5rem; }
+  .condiciones h3 { font-size:16px; font-weight:600; margin-bottom:1rem; color:var(--dark); }
+  .condiciones ol { padding-left:1.25rem; display:flex; flex-direction:column; gap:6px; }
+  .condiciones ol li { font-size:14px; color:var(--mid); line-height:1.5; }
+  .usos-grid { display:flex; flex-direction:column; gap:1rem; }
+  .uso-item { background:var(--white); border-radius:14px; padding:1.25rem 1.5rem; border:1px solid var(--border); }
+  .uso-item h3 { font-size:14px; font-weight:600; margin-bottom:5px; }
+  .uso-item p { font-size:13px; color:var(--mid); line-height:1.5; }
+
+  /* POR QUE ELEGIRNOS */
+  .por-que { background:var(--dark); }
+  .por-que .section-title { color:#fff; }
+  .por-que .section-tag { color:var(--accent); }
+  .por-que .section-sub { color:rgba(255,255,255,0.55); }
+  .por-que-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:1.25rem; }
+  .por-que-card { background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.1); border-radius:16px; overflow:hidden; }
+  .por-que-card img { width:100%; height:160px; object-fit:cover; display:block; }
+  .por-que-body { padding:1.25rem; }
+  .por-que-body h3 { font-size:14px; font-weight:600; color:#fff; margin-bottom:6px; }
+  .por-que-body p { font-size:12px; color:rgba(255,255,255,0.55); line-height:1.6; }
+
+  /* SOLUCIONES */
+  .soluciones { background:var(--white); }
+  .sol-grid { display:grid; grid-template-columns:1fr 1fr; gap:1.5rem; }
+  .sol-card { border-radius:20px; overflow:hidden; position:relative; min-height:280px; display:flex; flex-direction:column; justify-content:flex-end; }
+  .sol-card img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  .sol-card::after { content:''; position:absolute; inset:0; background:linear-gradient(to top,rgba(10,20,15,0.85) 0%,transparent 55%); }
+  .sol-body { position:relative; z-index:2; padding:1.75rem; }
+  .sol-body h3 { font-family:'DM Serif Display',serif; font-size:1.3rem; color:#fff; margin-bottom:6px; }
+  .sol-body p { font-size:13px; color:rgba(255,255,255,0.7); margin-bottom:1.25rem; line-height:1.5; }
+  .btn-light { background:#fff; color:var(--dark); padding:9px 20px; border-radius:999px; font-size:13px; font-weight:500; text-decoration:none; display:inline-block; transition:all 0.2s; }
+  .btn-light:hover { background:var(--cream); }
+
+  /* FAQ */
+  .faq { background:var(--cream); }
+  .faq-cols { display:grid; grid-template-columns:1fr 1fr; gap:3rem; margin-top:3rem; }
+  .faq-col h3 { font-size:16px; font-weight:600; color:var(--dark); margin-bottom:1rem; padding-bottom:0.75rem; border-bottom:1px solid var(--border); }
+  .faq-list { display:flex; flex-direction:column; }
+  .faq-item { border-bottom:1px solid var(--border); }
+  .faq-q { width:100%; text-align:left; background:none; border:none; padding:1rem 0; font-family:inherit; font-size:14px; font-weight:500; color:var(--dark); cursor:pointer; display:flex; justify-content:space-between; align-items:center; gap:1rem; }
+  .faq-icon { font-size:18px; color:var(--accent); flex-shrink:0; transition:transform 0.2s; }
+  .faq-a { font-size:13px; color:var(--mid); line-height:1.7; padding-bottom:1rem; display:none; }
+  .faq-item.open .faq-a { display:block; }
+  .faq-item.open .faq-icon { transform:rotate(45deg); }
+
+  .wa-banner { background:#eef5f0; border:1px solid #a8d5b8; border-radius:20px; padding:2rem 2.5rem; margin:0 5rem 4rem; display:flex; align-items:center; justify-content:space-between; gap:2rem; flex-wrap:wrap; }
+  .wa-banner h3 { font-size:18px; font-weight:600; margin-bottom:4px; }
+  .wa-banner p { font-size:14px; color:#2c4a35; }
+  .wa-banner-btn { display:inline-flex; align-items:center; gap:8px; background:var(--green); color:#fff; padding:12px 24px; border-radius:999px; font-size:14px; font-weight:500; text-decoration:none; white-space:nowrap; }
+
+  footer { background:#111; padding:4rem 5rem 2rem; }
+  .footer-top { display:grid; grid-template-columns:2fr 1fr 1fr 1fr; gap:3rem; margin-bottom:3rem; }
+  .footer-brand img { height:32px; margin-bottom:1rem; }
+  .footer-brand p { font-size:13px; color:rgba(255,255,255,0.4); line-height:1.7; max-width:260px; }
+  .footer-col h4 { font-size:12px; letter-spacing:1.5px; text-transform:uppercase; color:rgba(255,255,255,0.4); margin-bottom:1rem; }
+  .footer-col a { display:block; font-size:13px; color:rgba(255,255,255,0.55); text-decoration:none; margin-bottom:8px; }
+  .footer-col a:hover { color:#fff; }
+  .footer-bottom { border-top:1px solid rgba(255,255,255,0.08); padding-top:1.5rem; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem; }
+  .footer-bottom p { font-size:12px; color:rgba(255,255,255,0.25); }
+  .footer-social { display:flex; gap:12px; }
+  .footer-social a { font-size:12px; color:rgba(255,255,255,0.35); text-decoration:none; }
+  .footer-social a:hover { color:rgba(255,255,255,0.7); }
+
+  .wa-float { position:fixed; bottom:24px; right:24px; width:56px; height:56px; background:var(--green); border-radius:50%; display:flex; align-items:center; justify-content:center; text-decoration:none; z-index:999; box-shadow:0 4px 20px rgba(37,211,102,0.4); transition:transform 0.2s; }
+  .wa-float:hover { transform:scale(1.08); }
+  .wa-float svg { width:28px; height:28px; fill:#fff; }
+
+  @media (max-width:1024px) { section{padding:4rem 2.5rem;} .wa-banner{margin:0 2.5rem 3rem;} .footer-top{grid-template-columns:1fr 1fr;} .por-que-grid{grid-template-columns:1fr 1fr;} }
+  @media (max-width:768px) { .hero{grid-template-columns:1fr;min-height:auto;} .hero-content{padding:4rem 2rem 2rem;} .hero-image{height:280px;} .hero-image::after{background:linear-gradient(to bottom,transparent 50%,var(--cream));} .prod-grid{grid-template-columns:1fr;} .para-que-inner{grid-template-columns:1fr;} .por-que-grid{grid-template-columns:1fr;} .sol-grid{grid-template-columns:1fr;} .faq-cols{grid-template-columns:1fr;} .footer-top{grid-template-columns:1fr;} footer{padding:3rem 2rem 2rem;} nav .nav-top{padding:0 1.25rem;} .nav-links{display:none;} .wa-banner{margin:0;} }
+</style>
+<style id="narma-dropdown">
+.nav-dropdown{position:relative;display:flex;align-items:center}
+.ndrop-btn{font-size:13px;color:#6b8a75;background:none;border:none;font-family:inherit;cursor:pointer;display:flex;align-items:center;gap:4px;padding:0}
+.ndrop-btn:hover,.ndrop-btn.active{color:#0d2b1e;font-weight:500}
+.ndrop-arrow{font-size:8px;display:inline-block;transition:transform .2s}
+.ndrop-menu{display:none;position:absolute;top:100%;left:50%;transform:translateX(-50%);z-index:999;padding-top:6px}
+.ndrop-inner{background:#fff;border:1px solid #c8d8c0;border-radius:14px;padding:6px;min-width:210px;box-shadow:0 8px 32px rgba(0,0,0,.12)}
+.nav-dropdown:hover .ndrop-menu,.nav-dropdown:focus-within .ndrop-menu{display:block}
+.nav-dropdown:hover .ndrop-arrow{transform:rotate(180deg)}
+.ndrop-menu a{display:block;font-size:13px;color:#6b8a75;text-decoration:none;padding:9px 14px;border-radius:8px;white-space:nowrap}
+.ndrop-menu a:hover{background:#f2f5f0;color:#0d2b1e}
+.ndrop-menu a.active{background:#f2f5f0;color:#0d2b1e;font-weight:600}
+</style>
+<style id="narma-mobile">
+/* ── HAMBURGUESA ── */
+.nav-hamburger {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 40px;
+  height: 40px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 8px;
+  transition: background 0.2s;
+}
+.nav-hamburger:hover { background: rgba(0,0,0,0.06); }
+.nav-hamburger span {
+  display: block;
+  width: 22px;
+  height: 2px;
+  background: var(--dark, #0d2b1e);
+  border-radius: 2px;
+  transition: transform 0.3s, opacity 0.3s;
+  transform-origin: center;
+}
+.nav-hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.nav-hamburger.open span:nth-child(2) { opacity: 0; }
+.nav-hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* ── MENÚ MOBILE ── */
+.nav-mobile-menu {
+  display: none;
+  position: fixed;
+  top: 80px;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: #f2f5f0;
+  z-index: 999;
+  overflow-y: auto;
+  padding: 1.5rem 1.5rem 3rem;
+  flex-direction: column;
+  gap: 0;
+  border-top: 1px solid #c8d8c0;
+}
+.nav-mobile-menu.open { display: flex; }
+.nav-mobile-menu a,
+.nav-mobile-acc {
+  display: block;
+  font-size: 16px;
+  font-weight: 500;
+  color: #2c4a35;
+  text-decoration: none;
+  padding: 14px 0;
+  border-bottom: 1px solid #f0ebe4;
+  background: none;
+  border-left: none;
+  border-right: none;
+  border-top: none;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  width: 100%;
+}
+.nav-mobile-menu a:hover,
+.nav-mobile-acc:hover { color: #0d2b1e; }
+.nav-mobile-menu a.active { color: #0d2b1e; font-weight: 600; }
+.nav-mobile-esp-label {
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #4a9b6f;
+  padding: 16px 0 8px;
+  display: block;
+}
+.nav-mobile-submenu { padding-left: 1rem; }
+.nav-mobile-submenu a {
+  font-size: 15px;
+  font-weight: 400;
+  color: #6b8a75;
+  padding: 10px 0;
+}
+.nav-mobile-submenu a.active { color: #0d2b1e; font-weight: 600; }
+.nav-mobile-btns {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid #c8d8c0;
+}
+.nav-mobile-btns .btn-primary {
+  display: block;
+  text-align: center;
+  padding: 13px 22px;
+  font-size: 15px;
+  white-space: nowrap;
+}
+.nav-mobile-btns .btn-wa {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 22px;
+  font-size: 15px;
+}
+
+@media (max-width: 900px) {
+  .nav-hamburger { display: flex; }
+  .nav-links { display: none !important; }
+  .nav-actions .btn-primary,
+  .nav-actions .btn-wa { display: none; }
+  .nav-top { padding: 0 1.25rem; }
+}
+
+/* ── FIXES RESPONSIVE GENERAL ── */
+@media (max-width: 900px) {
+  /* Héro */
+  .hero { grid-template-columns: 1fr !important; min-height: auto !important; }
+  .hero-content { padding: 3rem 1.5rem 2rem !important; }
+  .hero-image { height: 260px !important; }
+  .hero-image::after { background: linear-gradient(to bottom, transparent 40%, var(--cream, #f2f5f0)) !important; }
+  .hero-btns { flex-direction: column !important; }
+  .hero-btns a { width: 100%; text-align: center; justify-content: center; }
+  .hero-stats { gap: 1.5rem !important; }
+
+  /* Grids 4 col → 2 col */
+  .api-grid,
+  .como-grid,
+  .por-que-grid,
+  .proceso-grid,
+  .cond-grid,
+  .val-grid,
+  .ben-grid,
+  .vent-grid,
+  .formulas-grid { grid-template-columns: 1fr 1fr !important; }
+
+  /* Grids 3 col → 1 col */
+  .razones-grid,
+  .blog-grid,
+  .galeria-grid,
+  .prod-grid,
+  .certs-grid { grid-template-columns: 1fr !important; }
+
+  /* Grids 2 col → 1 col */
+  .que-es-inner,
+  .proceso-inner,
+  .quienes-inner,
+  .equipo-inner,
+  .historia-inner,
+  .atencion-grid,
+  .sol-grid,
+  .contact-main,
+  .mv-grid,
+  .para-que-inner,
+  .faq-inner,
+  .cta-banner,
+  .contacto-inner,
+  .footer-top { grid-template-columns: 1fr !important; }
+
+  /* Test grid */
+  .test-grid { grid-template-columns: 1fr !important; }
+
+  /* Sections padding */
+  section { padding: 3rem 1.5rem !important; }
+  .galeria { padding: 0 1.5rem 3rem !important; }
+  .wa-banner { margin: 0 !important; flex-direction: column !important; }
+  .cta-banner { padding: 3rem 1.5rem !important; }
+  .statsbar { padding: 1.5rem !important; gap: 1rem !important; flex-wrap: wrap; }
+
+  /* FAQ sticky → static */
+  .faq-cta { position: static !important; }
+
+  /* Footer */
+  footer { padding: 3rem 1.5rem 2rem !important; }
+  .footer-top { grid-template-columns: 1fr 1fr !important; gap: 1.5rem !important; }
+
+  /* Contact */
+  .contact-form-side,
+  .contact-info-side { padding: 2rem 1.5rem !important; }
+  .contact-info-side { border-left: none !important; border-top: 1px solid #c8d8c0 !important; }
+
+  /* Hero dark (quienes somos) */
+  .hero.hero-dark,
+  .hero[style*="background"] { padding: 4rem 1.5rem 3rem !important; }
+}
+
+@media (max-width: 480px) {
+  .api-grid,
+  .cond-grid,
+  .como-grid,
+  .proceso-grid,
+  .val-grid,
+  .ben-grid { grid-template-columns: 1fr !important; }
+  .hero-stat .num { font-size: 1.5rem !important; }
+  .section-title { font-size: 1.6rem !important; }
+  .hero h1 { font-size: 1.9rem !important; }
+  .footer-top { grid-template-columns: 1fr !important; }
+  .centros-logos { gap: 1rem !important; }
+  .centros-logos img { height: 36px !important; }
+  .team-names { grid-template-columns: 1fr !important; }
+  .form-row { grid-template-columns: 1fr !important; }
+}
+</style>
+</head>
+<body>
+
+<!-- TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker">
+    <span>Cannabis medicinal <strong>certificado ISP</strong></span>
+    <span>Solo con <strong>receta médica</strong></span>
+    <span>Aceite y Crema <strong>CBD/THC</strong></span>
+    <span>Despacho a <strong>todo Chile</strong></span>
+    <span>Preparación en <strong>24–48 hrs</strong></span>
+    <span>Fundación <strong>Daya</strong> asociada</span>
+    <span>Cannabis medicinal <strong>certificado ISP</strong></span>
+    <span>Solo con <strong>receta médica</strong></span>
+    <span>Aceite y Crema <strong>CBD/THC</strong></span>
+    <span>Despacho a <strong>todo Chile</strong></span>
+    <span>Preparación en <strong>24–48 hrs</strong></span>
+    <span>Fundación <strong>Daya</strong> asociada</span>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-top">
+    <a href="index.html" class="nav-logo"><img src="https://narma.cl/wp-content/uploads/2026/02/Narma.svg" alt="Narma" /></a>
+    <div class="nav-links">
+      <a href="index.html">Inicio</a>
+      <a href="recetario-magistral.html">Recetario magistral</a>
+      <div class="nav-dropdown">
+        <button class="ndrop-btn active">Especialidades <span class="ndrop-arrow">▼</span></button>
+        <div class="ndrop-menu"><div class="ndrop-inner">
+          <a href="terapia-hormonal.html">Terapia Hormonal</a>
+          <a href="cannabis-medicinal.html" class="active">Cannabis Medicinal</a>
+          <a href="control-peso.html">Control de Peso</a>
+          <a href="mejora-tu-piel.html">Mejora tu Piel</a>
+          <a href="perdida-de-pelo.html">Pérdida de Pelo</a>
+        </div></div>
+      </div>
+            <a href="sobre-narma.html">Quiénes somos</a>
+      <a href="contacto.html">Contacto</a>
+    </div>
+    <div class="nav-actions">
+      <a class="btn-primary" href="https://farmacianarma.cl/magistral-formula" target="_blank">Sube tu receta</a>
+      <a class="btn-wa" href="https://wa.me/56940935661" target="_blank"><svg width="14" height="14" viewBox="0 0 24 24" fill="#fff"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg> WhatsApp</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" style="padding:0;">
+  <div class="hero-content">
+    <div class="breadcrumb"><a href="index.html">Inicio</a> / Cannabis medicinal</div>
+    <div class="hero-badge"><span class="hero-badge-dot"></span>Certificado ISP · Solo con receta médica</div>
+    <h1>Accede a Cannabis Medicinal de forma <em>segura y legal</em></h1>
+    <p class="hero-sub">Los tratamientos con cannabis medicinal son cada vez más populares por sus beneficios para la salud. Aceite y Crema Narma con CBD y THC, elaborados en nuestro laboratorio certificado ISP.</p>
+    <div class="hero-btns">
+      <a class="btn-hero" href="centros-medicos.html#cannabis">Agenda Telemedicina</a>
+      <a class="btn-hero-outline" href="https://farmacianarma.cl/magistral-formula" target="_blank">Sube tu receta</a>
+      <a class="btn-hero-wa" href="https://wa.me/56940935661" target="_blank">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="#fff"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Consultar
+      </a>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat"><span class="num">ISP</span><span class="label">certificación oficial</span></div>
+      <div class="hero-stat"><span class="num">100%</span><span class="label">legal con receta</span></div>
+      <div class="hero-stat"><span class="num">24–48h</span><span class="label">preparación express</span></div>
+    </div>
+  </div>
+  <div class="hero-image">
+    <img src="https://narma.cl/wp-content/uploads/2026/03/laboratorio-narma-elaboracion-recetario-magistral.jpg" alt="Laboratorio Cannabis Medicinal Narma" />
+  </div>
+</section>
+
+<!-- PRODUCTOS -->
+<section class="productos">
+  <span class="section-tag">Nuestros productos</span>
+  <h2 class="section-title">Descubre cómo pueden ayudarte</h2>
+  <p class="section-sub">Productos elaborados en nuestro laboratorio certificado, con ingredientes puros y no manipulados.</p>
+  <div class="prod-grid">
+    <div class="prod-card">
+      <img src="https://narma.cl/wp-content/uploads/2026/03/aceite-narma-dosificacion-precisa-bienestar-e1772545174213.jpg" alt="Aceite Narma CBD/THC" />
+      <div class="prod-body">
+        <h3>Aceite Narma CBD/THC</h3>
+        <p>Alivio rápido y seguro. Promueve el bienestar general sin los efectos secundarios y dependencia de fármacos tradicionales. Administración sublingual para absorción óptima.</p>
+        <a class="btn-dark" href="https://farmacianarma.cl/magistral-formula" target="_blank">Solicitar con receta</a>
+      </div>
+    </div>
+    <div class="prod-card">
+      <img src="https://narma.cl/wp-content/uploads/2026/03/crema-narma-recuperacion-natural-e1772545194472.jpg" alt="Crema Narma CBD" />
+      <div class="prod-body">
+        <h3>Crema Narma CBD</h3>
+        <p>Alivio eficaz de dolores musculares y articulares, calma la inflamación y mejora la piel. Tratamiento seguro y con ingredientes naturales. Sin efectos psicoactivos.</p>
+        <a class="btn-dark" href="https://farmacianarma.cl/magistral-formula" target="_blank">Solicitar con receta</a>
+      </div>
+    </div>
+    <div class="prod-card">
+      <img src="https://narma.cl/wp-content/uploads/2026/03/recetario-magistral-narma-formulacion-a-medida-e1772545214580.jpg" alt="Receta personalizada" />
+      <div class="prod-body">
+        <h3>Receta personalizada Narma</h3>
+        <p>Fórmula magistral personalizada para tu bienestar, creada por expertos con ingredientes naturales y seguros. Soluciones que van más allá de los tratamientos estándar.</p>
+        <a class="btn-dark" href="recetario-magistral.html">Ver recetario magistral</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PARA QUE SIRVE -->
+<section class="para-que">
+  <span class="section-tag">Aplicaciones clínicas</span>
+  <h2 class="section-title">¿Para qué sirve el Cannabis Medicinal?</h2>
+  <p class="section-sub">El cannabis medicinal puede ayudar con una amplia gama de condiciones. Siempre bajo supervisión médica y con receta.</p>
+  <div class="para-que-inner">
+    <div>
+      <div class="usos-grid">
+        <div class="uso-item">
+          <h3>🌿 Dolor crónico</h3>
+          <p>Dolor persistente que dura más de tres meses. El cannabis medicinal ofrece alivio efectivo sin los efectos secundarios de los opioides tradicionales.</p>
+        </div>
+        <div class="uso-item">
+          <h3>⚡ Dolor neuropático</h3>
+          <p>Mejora del dolor crónico no oncológico con un enfoque multifacético y personalizado a las necesidades individuales del paciente.</p>
+        </div>
+        <div class="uso-item">
+          <h3>🧠 Salud mental</h3>
+          <p>Apoyo en el manejo de ansiedad, estrés postraumático, depresión y otros trastornos de salud mental bajo supervisión especializada.</p>
+        </div>
+        <div class="uso-item">
+          <h3>🎗️ Tratamiento de cáncer</h3>
+          <p>Alivio de náuseas y vómitos inducidos por quimioterapia, mejora del apetito y manejo del dolor oncológico.</p>
+        </div>
+        <div class="uso-item">
+          <h3>😴 Trastornos del sueño</h3>
+          <p>Mejora de la calidad del sueño en pacientes con insomnio crónico y otros trastornos relacionados con el descanso.</p>
+        </div>
+      </div>
+    </div>
+    <div class="condiciones">
+      <h3>Condiciones frecuentemente tratadas</h3>
+      <ol>
+        <li>Artritis reumatoide</li>
+        <li>Fibromialgia</li>
+        <li>Dolor de espalda lumbar crónico</li>
+        <li>Migraña crónica</li>
+        <li>Artrosis</li>
+        <li>Neuropatía diabética</li>
+        <li>Hernia discal</li>
+        <li>Esclerosis múltiple</li>
+        <li>Cáncer</li>
+        <li>Dolor neuropático</li>
+        <li>Lupus eritematoso sistémico</li>
+        <li>Endometriosis</li>
+      </ol>
+      <div style="margin-top:2rem;">
+        <a class="btn-hero" href="centros-medicos.html#cannabis">Agenda cita con un especialista</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- POR QUE ELEGIRNOS -->
+<section class="por-que">
+  <span class="section-tag">¿Por qué elegir Narma?</span>
+  <h2 class="section-title">Productos medicinales de calidad garantizada</h2>
+  <p class="section-sub">Estos son los principales motivos por los que nuestros pacientes nos eligen para sus tratamientos de cannabis medicinal.</p>
+  <div class="por-que-grid">
+    <div class="por-que-card">
+      <img src="https://narma.cl/wp-content/uploads/2026/03/consulta-medica-especialista-narma-salud-integral.jpg" alt="Acceso seguro" />
+      <div class="por-que-body">
+        <h3>Acceso seguro</h3>
+        <p>Solo con receta médica y recetario magistral SEREMI, garantizando legalidad y seguridad total.</p>
+      </div>
+    </div>
+    <div class="por-que-card">
+      <img src="https://narma.cl/wp-content/uploads/2026/03/productos-narma-formulacion-oral-y-topica.jpg" alt="Calidad certificada" />
+      <div class="por-que-body">
+        <h3>Calidad certificada</h3>
+        <p>Aceites puros y no manipulados, con certificación ISP y Fundación Daya para asegurar máxima eficacia.</p>
+      </div>
+    </div>
+    <div class="por-que-card">
+      <img src="https://narma.cl/wp-content/uploads/2026/03/elaboracion-recetario-magistral-narma-calidad-farmaceutica.jpg" alt="Dosis personalizada" />
+      <div class="por-que-body">
+        <h3>Dosis personalizada</h3>
+        <p>Ajustamos la dosis exactamente a tus necesidades específicas, trabajando junto a tu médico tratante.</p>
+      </div>
+    </div>
+    <div class="por-que-card">
+      <img src="https://narma.cl/wp-content/uploads/2026/03/telemedicina-narma-consulta-especialista-online.jpg" alt="Compra fácil" />
+      <div class="por-que-body">
+        <h3>Compra fácil</h3>
+        <p>Adquiere tus productos a través de nuestra plataforma online con receta médica, desde cualquier lugar de Chile.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOLUCIONES -->
+<section class="soluciones">
+  <span class="section-tag">Soluciones personalizadas</span>
+  <h2 class="section-title">Síntomas de menopausia, dolor crónico, salud mental y más</h2>
+  <p class="section-sub">En Narma creemos en el poder de la medicina personalizada para proporcionar alivio efectivo y seguro.</p>
+  <div class="sol-grid">
+    <div class="sol-card">
+      <img src="https://narma.cl/wp-content/uploads/2026/03/mujercuello.jpg" alt="Dolor crónico menopausia" />
+      <div class="sol-body">
+        <h3>¿Tienes dolor crónico o síntomas de menopausia?</h3>
+        <p>Vivir con estos problemas de salud es un desafío constante. En Narma te podemos ayudar con tratamientos personalizados.</p>
+        <a class="btn-light" href="centros-medicos.html#cannabis">Conoce Narma</a>
+      </div>
+    </div>
+    <div class="sol-card">
+      <img src="https://narma.cl/wp-content/uploads/2026/03/telemedicina-narma-atencion-especializada-remota.jpg" alt="Telemedicina Narma" />
+      <div class="sol-body">
+        <h3>Te apoyamos con soluciones efectivas y personalizadas</h3>
+        <p>Entendemos tus afecciones y estamos aquí para ayudarte con un equipo de especialistas y centros médicos.</p>
+        <a class="btn-light" href="centros-medicos.html#cannabis">Agenda telemedicina</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq">
+  <span class="section-tag">Preguntas frecuentes</span>
+  <h2 class="section-title">Todo lo que necesitas saber</h2>
+  <div class="faq-cols">
+    <div>
+      <div class="faq-col"><h3>Sobre el aceite CBD/THC</h3></div>
+      <div class="faq-list">
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">¿Necesito una receta médica?<span class="faq-icon">+</span></button>
+          <div class="faq-a">Sí, se requiere una receta médica para acceder a productos a base de CBD/THC en Narma. Con la receta, puedes acceder a nuestra plataforma para cotizar el producto.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">¿Cómo ser paciente medicinal en Chile?<span class="faq-icon">+</span></button>
+          <div class="faq-a">Debes agendar una consulta con un médico autorizado, quien evaluará tu condición y, si es necesario, emitirá una receta de cannabis medicinal válida ante el SEREMI.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">¿Cómo se toma el aceite sublingual?<span class="faq-icon">+</span></button>
+          <div class="faq-a">Coloca gotas bajo la lengua y mantenlas allí hasta que se absorban. Los efectos empiezan en aproximadamente 15 minutos.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">¿Es legal en Chile?<span class="faq-icon">+</span></button>
+          <div class="faq-a">Sí, siempre que sea prescrito por un médico y preparado en un Recetario Magistral (SEREMI). Narma cumple con todas las regulaciones vigentes.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">¿Qué hace diferente al aceite Narma?<span class="faq-icon">+</span></button>
+          <div class="faq-a">Nuestros aceites son puros, certificados por el ISP, y se ajustan a la Ley 20.000. Trabajamos con expertos y junto a la Fundación Daya para asegurar un producto seguro y eficaz.</div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="faq-col"><h3>Sobre la Crema CBD</h3></div>
+      <div class="faq-list">
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">¿Cómo uso la Crema Narma CBD?<span class="faq-icon">+</span></button>
+          <div class="faq-a">1. Limpia y seca la zona afectada. 2. Aplica una pequeña cantidad (tamaño arveja). 3. Masajea suavemente. Para dolor articular, frota hasta generar calor por 5 minutos. Para piel, refrigera antes y aplica fresca.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">¿Tiene efectos psicoactivos la crema?<span class="faq-icon">+</span></button>
+          <div class="faq-a">No. La crema Narma es segura para uso externo y no tiene efectos psicoactivos al no ingresar al torrente sanguíneo.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">¿Qué otros componentes tiene la crema?<span class="faq-icon">+</span></button>
+          <div class="faq-a">Las Cremas Narma CBD pueden incluir aceites esenciales, mentol, árnica y otros elementos naturales que intensifican los resultados del CBD y ofrecen alivio adicional.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">¿Existe riesgo de adicción?<span class="faq-icon">+</span></button>
+          <div class="faq-a">El riesgo de adicción es muy bajo si se usa bajo supervisión médica y en las dosis correctas. El aceite ayuda al aliviar el dolor al interactuar con receptores en el sistema endocannabinoide.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">¿Cuánto tiempo tarda en estar listo mi pedido?<span class="faq-icon">+</span></button>
+          <div class="faq-a">El tiempo de preparación es de 24 a 48 horas hábiles y será enviado directamente a tu domicilio en todo Chile.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WA BANNER -->
+<div class="wa-banner">
+  <div>
+    <h3>¿Tienes dudas sobre el cannabis medicinal?</h3>
+    <p>Nuestro equipo responde de Lun–Vie 9:30–18:00 hrs. Sin costo, sin compromiso.</p>
+  </div>
+  <a class="wa-banner-btn" href="https://wa.me/56940935661" target="_blank">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="#fff"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    Chatear ahora
+  </a>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a href="index.html"><img src="https://narma.cl/wp-content/uploads/2026/02/narmablanco.svg" alt="Narma" /></a>
+      <p>Farmacia de especialidad. Preparados magistrales, terapia hormonal, cannabis medicinal y más. Certificación ISP. Gerónimo de Alderete 1383, Local 02, Vitacura.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Farmacia</h4>
+      <a href="https://narma.cl/farmacia-online/" target="_blank" target="_blank">Farmacia online</a>
+      <a href="recetario-magistral.html">Recetario magistral</a>
+      <a href="https://narma.cl/seguimiento-de-cotizacion/" target="_blank">Seguimiento cotización</a>
+      <a href="https://narma.cl/condiciones-de-envio/" target="_blank">Condiciones de envío</a>
+    </div>
+    <div class="footer-col">
+      <h4>Especialidades</h4>
+      <a href="terapia-hormonal.html">Terapia hormonal</a>
+      <a href="cannabis-medicinal.html" class="active">Cannabis medicinal</a>
+      <a href="control-peso.html">Control de peso</a>
+      <a href="dermatologia.html">Dermatología</a>
+    </div>
+    <div class="footer-col">
+      <h4>Narma</h4>
+      <a href="sobre-narma.html">Quiénes somos</a>
+      <a href="blog.html">Blog</a>
+      <a href="faq.html">FAQ</a>
+      <a href="academia.html">Academia Narma</a>
+      <a href="centros-medicos.html#cannabis">Centros médicos</a>
+      <a href="contacto.html">Contacto</a>
+      <a href="https://narma.cl/terminos-y-condiciones/" target="_blank">Términos y condiciones</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 Narma · Farmacann SpA · Gerónimo de Alderete 1383, Local N°2, Vitacura · +56 9 4093 5661</p>
+    <div class="footer-social">
+      <a href="https://www.instagram.com/narma.cl/" target="_blank" target="_blank">Instagram</a>
+      <a href="https://www.facebook.com/profile.php?id=100083219264678" target="_blank">Facebook</a>
+      <a href="https://www.linkedin.com/company/narma-chile/" target="_blank">LinkedIn</a>
+      <a href="https://www.youtube.com/channel/UC9_UaSul9TbK8LcHkrc0-sg" target="_blank">YouTube</a>
+    </div>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/56940935661" target="_blank" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24" fill="#fff"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<script>
+function toggleFaq(btn) {
+  const item = btn.parentElement;
+  const isOpen = item.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+  if (!isOpen) item.classList.add('open');
+}
+document.querySelectorAll('a[href*="wa.me"]').forEach(el => el.addEventListener('click', () => gtag('event','click_whatsapp',{event_category:'contacto'})));
+document.querySelectorAll('a[href*="centros-medicos"]').forEach(el => el.addEventListener('click', () => gtag('event','click_telemedicina',{event_category:'conversion'})));
+</script>
+
+<script id="narma-mobile-js">
+(function() {
+  var nav = document.querySelector('.nav-top');
+  if (!nav) return;
+  var path = window.location.pathname.split('/').pop() || 'index.html';
+  var espPages = ['terapia-hormonal.html','cannabis-medicinal.html','control-peso.html','mejora-tu-piel.html','perdida-de-pelo.html'];
+  var espActive = espPages.includes(path) ? path : '';
+  var curPage = path;
+
+  var btn = document.createElement('button');
+  btn.className = 'nav-hamburger';
+  btn.setAttribute('aria-label','Menú');
+  btn.innerHTML = '<span></span><span></span><span></span>';
+  nav.appendChild(btn);
+
+  var menu = document.createElement('div');
+  menu.className = 'nav-mobile-menu';
+  function al(href, label) {
+    var cls = (href === curPage || href === espActive) ? ' class="active"' : '';
+    return '<a href="' + href + '"' + cls + '>' + label + '</a>';
+  }
+  menu.innerHTML =
+    al('index.html','Inicio') +
+    al('recetario-magistral.html','Recetario magistral') +
+    '<span class="nav-mobile-esp-label">Especialidades</span>' +
+    '<div class="nav-mobile-submenu">' +
+      al('terapia-hormonal.html','Terapia Hormonal') +
+      al('cannabis-medicinal.html','Cannabis Medicinal') +
+      al('control-peso.html','Control de Peso') +
+      al('mejora-tu-piel.html','Mejora tu Piel') +
+      al('perdida-de-pelo.html','Pérdida de Pelo') +
+    '</div>' +
+    al('sobre-narma.html','Quiénes somos') +
+    al('contacto.html','Contacto') +
+    '<div class="nav-mobile-btns">' +
+      '<a class="btn-primary" href="https://farmacianarma.cl/magistral-formula" target="_blank">Sube tu receta</a>' +
+      '<a class="btn-wa" href="https://wa.me/56940935661" target="_blank">' +
+        '<svg width="16" height="16" viewBox="0 0 24 24" fill="#fff"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>' +
+        'WhatsApp' +
+      '</a>' +
+    '</div>';
+
+  document.body.appendChild(menu);
+
+  btn.addEventListener('click', function() {
+    var isOpen = menu.classList.toggle('open');
+    btn.classList.toggle('open', isOpen);
+    document.body.style.overflow = isOpen ? 'hidden' : '';
+  });
+
+  menu.querySelectorAll('a').forEach(function(a) {
+    a.addEventListener('click', function() {
+      menu.classList.remove('open');
+      btn.classList.remove('open');
+      document.body.style.overflow = '';
+    });
+  });
+})();
+</script>
+</body>
+</html>
